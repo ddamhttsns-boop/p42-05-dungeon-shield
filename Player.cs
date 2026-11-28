@@ -10,6 +10,8 @@ public class Player
     public int Health { get; private set; }
     public int Gold { get; private set; }
     public Item Weapon { get; private set; }    // оружие в руках; null — оружия нет
+    public Item EquippedArmor { get; private set; } // надетая броня; null — брони нет
+    public int Armor => EquippedArmor == null ? 0 : EquippedArmor.Power; // сила надетой брони
     public Inventory Bag { get; }               // сумка с предметами
 
     public Player(int x, int y)
@@ -75,5 +77,11 @@ public class Player
     public void Equip(Item weapon)
     {
         Weapon = weapon;
+    }
+
+    // Надевает броню.
+    public void EquipArmor(Item armor)
+    {
+        EquippedArmor = armor;
     }
 }

@@ -19,6 +19,12 @@ public static class Catalog
         return new Item("Ключ", Item.Key, 0, 0);
     }
 
+    // Щит: броня 2, цена 10.
+    public static Item Shield()
+    {
+        return new Item("Щит", Item.Armor, 2, 10);
+    }
+
     // ----- Монстры: название, символ на карте, здоровье, атака, броня, награда, клетка (x, y) -----
 
     public static Monster Rat(int x, int y)

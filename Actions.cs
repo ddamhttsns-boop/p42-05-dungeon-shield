@@ -1,3 +1,4 @@
+
 // Действия игрока: шаг, использование предмета, покупка.
 // Каждый метод возвращает сообщение, которое увидит игрок.
 
@@ -9,6 +10,7 @@ public static class Actions
     //   — в выход без ключа пройти нельзя;
     //   — если на клетке лежит предмет, игрок подбирает его;
     //   — если игрок встал на выход, игра выиграна.
+    //   — если игрок наступил на ловушку, он теряет 3 HP.
     public static string Move(Game game, int dx, int dy)
     {
         Player player = game.Player;
@@ -28,6 +30,13 @@ public static class Actions
 
         player.MoveTo(newX, newY);
         string message = "Вы перешли на клетку (" + newX + ", " + newY + ").";
+
+        // При наступлении на ловушку игрок теряет 3 HP.
+        if (game.Map.IsTrap(newX, newY))
+        {
+            player.TakeDamage(3);
+            message += " Ловушка! -3 HP.";
+        }
 
         FloorItem loot = game.FindLootAt(newX, newY);
         if (loot != null)
@@ -56,6 +65,7 @@ public static class Actions
     // первый предмет в сумке — номер 1, второй — номер 2 и так далее.
     //   — зелье лечит и исчезает из сумки;
     //   — оружие игрок берёт в руки; оружие, которое было в руках, возвращается в сумку;
+    //   — броню игрок надевает; старая броня возвращается в сумку;
     //   — ключ использовать нельзя: он сам сработает на выходе.
     public static string UseItem(Game game, int number)
     {
@@ -81,6 +91,17 @@ public static class Actions
             if (old != null)
                 player.Bag.Add(old);
             return "Вы взяли в руки: " + item.Name + ". Атака: " + player.Attack + ".";
+        }
+
+        // Игрок надевает броню, а старую броню возвращает в сумку.
+        if (item.Kind == Item.Armor)
+        {
+            Item old = player.EquippedArmor;
+            player.Bag.RemoveAt(index);
+            player.EquipArmor(item);
+            if (old != null)
+                player.Bag.Add(old);
+            return "Вы надели: " + item.Name + ". Броня: " + player.Armor + ".";
         }
 
         return item.Name + ": этот предмет нельзя использовать.";

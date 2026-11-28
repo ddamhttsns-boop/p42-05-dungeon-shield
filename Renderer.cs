@@ -1,3 +1,4 @@
+
 // Всё, что игра показывает на экране: карта, строка состояния, сумка, товары торговца.
 // Методы ничего не печатают сами — они возвращают текст.
 
@@ -38,13 +39,15 @@ public static class Renderer
         return game.Map.TileAt(x, y);
     }
 
-    // Символ предмета на полу: зелье — '!', ключ — 'k', оружие — '/'.
+    // Символ предмета на полу: зелье — '!', ключ — 'k', оружие — '/', броня — '+'.
     static char LootSymbol(Item item)
     {
         if (item.Kind == Item.Potion)
             return '!';
         if (item.Kind == Item.Key)
             return 'k';
+        if (item.Kind == Item.Armor)
+            return '+';
         return '/';
     }
 
@@ -54,6 +57,7 @@ public static class Renderer
         Player player = game.Player;
         return "HP " + player.Health + "/" + Player.MaxHealth +
                " | Атака " + player.Attack +
+               " | Броня " + player.Armor +
                " | Золото " + player.Gold +
                " | Ход " + game.Turn;
     }
@@ -70,6 +74,9 @@ public static class Renderer
 
         if (player.Weapon != null)
             text += "\nВ руках: " + player.Weapon.Name;
+
+        if (player.EquippedArmor != null)
+            text += "\nНадето: " + player.EquippedArmor.Name;
 
         return text;
     }
